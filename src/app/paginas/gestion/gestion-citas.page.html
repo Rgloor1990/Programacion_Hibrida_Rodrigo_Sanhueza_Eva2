@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Gestión de citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- CREAR CITA -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Crea una nueva cita</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <!-- FRASE -->
+      <ion-item>
+        <ion-label position="stacked">Cita</ion-label>
+        <ion-input
+          [(ngModel)]="NUEVA_FRASE"
+          (ionInput)="validarFrase()">
+        </ion-input>
+      </ion-item>
+
+      <ion-note *ngIf="fraseInvalida">
+        La cita debe tener al menos 5 caracteres.
+      </ion-note>
+
+      <!-- AUTOR -->
+      <ion-item class="ion-margin-top">
+        <ion-label position="stacked">Autor</ion-label>
+        <ion-input
+          [(ngModel)]="NUEVO_AUTOR"
+          (ionInput)="validarAutor()">
+        </ion-input>
+      </ion-item>
+
+      <ion-note *ngIf="autorInvalido">
+        El nombre del autor debe tener al menos 2 caracteres.
+      </ion-note>
+
+      <!-- BOTÓN -->
+      <ion-button
+        expand="block"
+        class="ion-margin-top"
+        [disabled]="fraseInvalida || autorInvalido"
+        (click)="guardarCita()">
+        AGREGAR +
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- LISTADO DE CITAS -->
+  <ion-list>
+    <ion-item *ngFor="let CITA of LISTADO_DE_CITAS">
+      <ion-label class="ion-text-wrap">
+        <p>{{ CITA.frase }}</p>
+        <ion-note>{{ CITA.autor }}</ion-note>
+      </ion-label>
+
+      <ion-button
+        *ngIf="permitirBorrar"
+        slot="end"
+        fill="clear"
+        (click)="eliminarCita(CITA.id)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

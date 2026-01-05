@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inicio</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuracion">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+
+  <ion-card *ngIf="cita">
+    <ion-card-content>
+      <p>"{{ cita.frase }}"</p>
+      <ion-note>{{ cita.autor }}</ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- BOTON -->
+  <ion-button
+    expand="block"
+    color="primary"
+    routerLink="/gestion-citas">
+
+    <ion-icon name="list-outline" slot="start"></ion-icon>
+    Gestión de citas
+  </ion-button>
+
+</ion-content>

@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Citas</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuracion">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+
+  <!-- titulo principal -->
+  <h2>Frase del día</h2>
+
+  <!-- componente reutilizable -->
+  <app-tarjeta-cita
+  *ngIf="citaActual"
+  [cita]="citaActual">
+  <app-tarjeta-cita [cita]="citaActual"></app-tarjeta-cita>
+
+  <!-- boton flotante para añadir las citas -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/gestion">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
